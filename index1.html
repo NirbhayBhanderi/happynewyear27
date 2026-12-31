@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #03040b;
+      color: #f8fafc;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Deep Velvet Midnight Sky with Slow Breathing Aurora */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(ellipse at 50% 35%, #121536 0%, #07081a 55%, #020308 100%);
+      opacity: 0;
+      transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .scene-ready .sky-backdrop {
+      opacity: 1;
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(120px);
+      opacity: 0.24;
+      animation: auroraFloat 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-gold {
+      width: 560px;
+      height: 560px;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.65) 0%, transparent 70%);
+    }
+
+    .aurora-violet {
+      width: 520px;
+      height: 520px;
+      bottom: -140px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, transparent 70%);
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+
+    .aurora-rose {
+      width: 480px;
+      height: 480px;
+      top: 25%;
+      right: -120px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.42) 0%, transparent 70%);
+      animation-delay: -11s;
+      animation-duration: 20s;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.1); }
+      100% { transform: translate(-25px, 35px) scale(0.96); }
+    }
+
+    /* Fullscreen Fireworks Canvas */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Soft Radial Vignette behind Center Text for Effortless Readability */
+    .center-aura {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, rgba(4, 5, 16, 0.42) 0%, rgba(4, 5, 16, 0.1) 48%, transparent 75%);
+    }
+
+    /* Shimmering Liquid Gold Typography */
+    .gold-metallic {
+      background: linear-gradient(
+        110deg,
+        #b8860b 0%,
+        #f5c542 22%,
+        #fff9de 44%,
+        #f5c542 64%,
+        #d4af37 82%,
+        #fff4c2 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldSweep 5.5s linear infinite;
+      filter: drop-shadow(0 0 32px rgba(245, 197, 66, 0.34));
+    }
+
+    @keyframes goldSweep {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .font-poetic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Staggered Slow Cinematic Entrance Animations */
+    .reveal-stage {
+      opacity: 0;
+      transform: translateY(26px) scale(0.97);
+      filter: blur(8px);
+      transition:
+        opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal-stage.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Subtle Breathing Float on Hero Title after Reveal */
+    @keyframes gentleHover {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .gentle-float {
+      animation: gentleHover 6s ease-in-out infinite;
+    }
+
+    /* Golden Ornamental Divider Line */
+    .ornament-line {
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.75), transparent);
+      transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ornament-line.is-visible {
+      width: min(260px, 60vw);
+    }
+
+    /* Discreet Glass Floating Controls */
+    .glass-pill {
+      background: rgba(12, 14, 34, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(253, 224, 71, 0.2);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+      transition: all 0.28s ease;
+    }
+
+    .glass-pill:hover {
+      background: rgba(245, 197, 66, 0.16);
+      border-color: rgba(253, 224, 71, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .controls-bar {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    .controls-bar.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.year-2027 #topLeftNote,
+    body.theme-newyear #topLeftNote {
+      opacity: 0;
+      transform: translateY(-12px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Soft Message Card Glow */
+    .message-glow {
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.8), 0 0 24px rgba(245, 197, 66, 0.15);
+    }
+
+    /* Live Timing Glass Strip */
+    .live-time-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(12, 14, 34, 0.65) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(253, 224, 71, 0.24);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Smooth Whole-Theme Transition at 12:00 AM */
+    .sky-backdrop {
+      transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1), background 1.8s ease;
+    }
+
+    .aurora {
+      transition: background 1.8s ease, opacity 1.6s ease, filter 1.6s ease;
+    }
+
+    .live-time-card, .glass-pill, .ornament-line {
+      transition: all 1.2s ease;
+    }
+
+    /* FULL MIDNIGHT NEW YEAR THEME (Royal Rose-Gold, Crimson Sunset & Luminous Champagne) */
+    body.theme-newyear {
+      background-color: #160512;
+    }
+
+    body.theme-newyear .sky-backdrop {
+      background: radial-gradient(ellipse at 50% 25%, #5c163e 0%, #2e0c29 44%, #140515 78%, #09020a 100%);
+    }
+
+    body.theme-newyear .aurora-gold {
+      background: radial-gradient(circle, rgba(255, 200, 87, 0.85) 0%, transparent 70%);
+      opacity: 0.52;
+      filter: blur(90px);
+    }
+
+    body.theme-newyear .aurora-violet {
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.72) 0%, transparent 70%);
+      opacity: 0.48;
+      filter: blur(95px);
+    }
+
+    body.theme-newyear .aurora-rose {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.52) 0%, transparent 70%);
+      opacity: 0.42;
+      filter: blur(100px);
+    }
+
+    body.theme-newyear .center-aura {
+      background: radial-gradient(circle at 50% 48%, rgba(44, 10, 32, 0.36) 0%, rgba(28, 6, 22, 0.08) 52%, transparent 78%);
+    }
+
+    body.theme-newyear .gold-metallic {
+      background: linear-gradient(
+        110deg,
+        #fff7ed 0%,
+        #fda4af 20%,
+        #fef08a 42%,
+        #ffffff 56%,
+        #f472b6 76%,
+        #fde047 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 42px rgba(253, 164, 175, 0.65));
+      animation-duration: 2.6s;
+    }
+
+    body.theme-newyear .ornament-line {
+      background: linear-gradient(90deg, transparent, rgba(253, 164, 175, 0.9), rgba(254, 240, 138, 0.95), rgba(253, 164, 175, 0.9), transparent);
+      height: 2px;
+      box-shadow: 0 0 18px rgba(253, 164, 175, 0.65);
+    }
+
+    body.theme-newyear .live-time-card {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.22) 0%, rgba(45, 12, 38, 0.72) 55%, rgba(245, 197, 66, 0.16) 100%);
+      border-color: rgba(253, 164, 175, 0.52);
+      box-shadow: 0 16px 46px rgba(190, 24, 93, 0.32), inset 0 1px 0 rgba(255, 241, 242, 0.24);
+    }
+
+    body.theme-newyear .glass-pill {
+      background: rgba(58, 14, 42, 0.62);
+      border-color: rgba(253, 164, 175, 0.42);
+      box-shadow: 0 8px 28px rgba(159, 18, 57, 0.32);
+    }
+
+    body.theme-newyear .glass-pill:hover {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: rgba(254, 240, 138, 0.75);
+    }
+
+    /* Radiant Flash Sweep when 12:00 AM Hits */
+    @keyframes midnightFlash {
+      0% { opacity: 0; }
+      18% { opacity: 0.72; }
+      100% { opacity: 0; }
+    }
+
+    .theme-flash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 251, 235, 0.95) 0%, rgba(253, 164, 175, 0.65) 45%, rgba(192, 132, 252, 0.35) 100%);
+      animation: midnightFlash 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes celebrationPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    body.midnight-celebrating .gentle-float {
+      animation: celebrationPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Smooth Midnight Reveal for "Happy New Year" (hidden before 12:00 AM) */
+    .hny-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(22px) scale(0.92);
+      filter: blur(10px);
+      margin-bottom: 0;
+      transition:
+        max-height 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-bottom 1.4s ease;
+    }
+
+    body.year-2027 .hny-reveal {
+      max-height: 150px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Smooth 2026 -> 2027 Digit Flip Transition */
+    @keyframes yearMorphOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(-28px) scale(0.92); filter: blur(8px); }
+    }
+
+    @keyframes yearMorphIn {
+      0% { opacity: 0; transform: translateY(34px) scale(0.9); filter: blur(10px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .year-morph-out {
+      animation: yearMorphOut 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .year-morph-in {
+      animation: yearMorphIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .msg-fade-swap {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .msg-fade-swap.swapping {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @keyframes countdownZoom {
+      0% { transform: scale(0.55); opacity: 0; filter: blur(10px); }
+      25% { transform: scale(1.08); opacity: 1; filter: blur(0); }
+      85% { transform: scale(1); opacity: 1; filter: blur(0); }
+      100% { transform: scale(1.25); opacity: 0; filter: blur(6px); }
+    }
+
+    .countdown-pop {
+      animation: countdownZoom 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shockwaveRing {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+
+    .midnight-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 260px;
+      height: 260px;
+      border-radius: 9999px;
+      border: 2px solid rgba(253, 224, 71, 0.75);
+      box-shadow: 0 0 40px rgba(245, 197, 66, 0.45), inset 0 0 30px rgba(245, 197, 66, 0.3);
+      pointer-events: none;
+      z-index: 4;
+      animation: shockwaveRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="relative select-none cursor-pointer">
+
+  <!-- Ambient Sky & Aurora Backdrop -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora aurora-gold"></div>
+    <div class="aurora aurora-violet"></div>
+    <div class="aurora aurora-rose"></div>
+  </div>
+
+  <!-- Full-Screen Fireworks & Starlight Canvas -->
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+  <div class="center-aura" aria-hidden="true"></div>
+
+  <!-- Main Centered Celebration Stage -->
+  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-6 pt-12 pb-24 text-center">
+
+    <!-- Center Focal Block: Happy New Year 2027 -->
+    <div class="max-w-4xl mx-auto flex flex-col items-center">
+
+      <!-- Delicate Top Star Flourish (Transforms into Celebration Pill at 12:00 AM) -->
+      <div id="stageFlourish" class="reveal-stage mb-3 flex items-center gap-3 text-amber-200/80">
+        <span class="w-10 sm:w-16 h-px bg-gradient-to-r from-transparent to-amber-300/60"></span>
+        <span id="flourishBadge" class="inline-flex items-center gap-2 transition-all duration-700">
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+        </span>
+        <span class="w-10 sm:w-16 h-px bg-gradient-to-l from-transparent to-amber-300/60"></span>
+      </div>
+
+      <!-- Main Title in the Middle -->
+      <div id="stageTitle" class="reveal-stage">
+        <div class="gentle-float">
+          <h1 class="font-display font-bold tracking-[0.06em] leading-tight">
+            <span id="hnyHeading" class="hny-reveal block text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-white/95 drop-shadow-[0_4px_30px_rgba(255,255,255,0.22)]">
+              Happy New Year
+            </span>
+            <span id="yearDisplay" class="block text-7xl sm:text-8xl md:text-[8.5rem] lg:text-[9.5rem] leading-[0.95] gold-metallic mt-1 tracking-[0.08em]">
+              2026
+            </span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Generous Breathing Space + Expanding Golden Line -->
+      <div class="my-6 sm:my-8 flex items-center justify-center">
+        <div id="stageLine" class="ornament-line"></div>
+      </div>
+
+      <!-- Sweet, Heartfelt Message Below (Transitions smoothly at 12:00 AM) -->
+      <div id="stageMessage" class="reveal-stage max-w-2xl mx-auto space-y-2.5 message-glow">
+        <div id="messageSwapWrap" class="msg-fade-swap space-y-2.5">
+          <p id="msgLine1" class="font-poetic italic text-lg sm:text-2xl md:text-[1.65rem] text-amber-50/95 leading-relaxed">
+            Holding onto every beautiful memory of 2026 as the final hours glow softly toward midnight.
+          </p>
+          <p id="msgLine2" class="font-poetic text-base sm:text-lg md:text-xl text-slate-200/85 leading-relaxed">
+            Stay right here—a brand new beginning awaits the moment the clock strikes twelve.
+          </p>
+          <p id="msgSignoff" class="font-script text-2xl sm:text-3xl text-amber-200/95 pt-1">
+            Counting down to midnight ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Timing & Countdown to 12:00 AM -->
+      <div id="stageTimer" class="reveal-stage mt-6 sm:mt-7 w-full max-w-xl mx-auto">
+        <div class="live-time-card rounded-2xl px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping shrink-0"></span>
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-amber-200/75 font-medium">Live Time</div>
+              <div id="liveClockDisplay" class="font-display text-lg sm:text-xl font-bold text-white tabular-nums tracking-wider">--:--:-- --</div>
+            </div>
+          </div>
+
+          <div class="hidden sm:block h-8 w-px bg-amber-300/20"></div>
+
+          <div class="text-center sm:text-right">
+            <div id="countdownLabel" class="text-[10px] uppercase tracking-[0.2em] text-amber-200/75 font-medium">Time Until 12:00 AM</div>
+            <div id="countdownDisplay" class="font-display text-lg sm:text-xl font-bold gold-metallic tabular-nums tracking-wider">00h : 00m : 00s</div>
+          </div>
+        </div>
+
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Final 10-Second Dramatic Countdown Overlay -->
+  <div id="finalCountdownOverlay" class="fixed inset-0 z-30 hidden items-center justify-center pointer-events-none bg-black/35 backdrop-blur-[2px]">
+    <div class="text-center">
+      <div class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-200/90 font-display mb-3">Midnight Approaches</div>
+      <div id="finalCountdownDigit" class="font-display text-[9rem] sm:text-[13rem] leading-none font-extrabold gold-metallic">10</div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Controls at Bottom -->
+  <div id="controlsBar" class="controls-bar fixed bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 px-3 max-w-[96vw]">
+    <button id="finaleBtn" type="button" class="glass-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-200 flex items-center gap-1.5 whitespace-nowrap">
+      <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+      <span>Grand Finale</span>
+    </button>
+
+    <button id="replayBtn" type="button" class="glass-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5 whitespace-nowrap">
+      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-amber-200"></i>
+      <span>Replay</span>
+    </button>
+
+    <button id="musicBtn" type="button" class="glass-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-100 flex items-center gap-1.5 whitespace-nowrap">
+      <i id="musicIcon" data-lucide="music" class="w-4 h-4 text-amber-300"></i>
+      <span id="musicText">Music Off</span>
+    </button>
+
+    <audio id="customAudio" loop class="hidden"></audio>
+
+    <button id="soundBtn" type="button" class="glass-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5 whitespace-nowrap">
+      <i id="soundIcon" data-lucide="volume-x" class="w-4 h-4 text-amber-200"></i>
+      <span id="soundText">Crackers Off</span>
+    </button>
+  </div>
+
+  <!-- Top-Left Arrival Reminder -->
+  <div id="topLeftNote" class="controls-bar fixed top-5 left-5 z-20 pointer-events-none">
+    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide text-amber-200 bg-black/35 backdrop-blur-md border border-amber-300/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)] whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+      <span>Come at 11:59:47</span>
+    </span>
+  </div>
+
+  <!-- Subtle Tap Hint -->
+  <div id="tapHint" class="controls-bar hidden md:block fixed top-5 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+    <span id="tapHintText" class="px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs tracking-wide text-amber-100/80 bg-black/30 backdrop-blur-md border border-amber-300/20 whitespace-nowrap">
+      Tap anywhere for Music, Fireworks &amp; Firecrackers ✨
+    </span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         YOUR BACKGROUND MUSIC LINK
+         Paste your MP3 URL or local file path inside the quotes below
+         Example: const BACKGROUND_MUSIC_URL = 'as-it-was.mp3';
+         or:      const BACKGROUND_MUSIC_URL = 'https://your-site.com/as-it-was.mp3';
+      ========================================================= */
+      const BACKGROUND_MUSIC_URL = '';
+
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let rafId = null;
+      let soundEnabled = false;
+      let musicEnabled = false;
+      let userHasInteractedAudio = false;
+      let audioCtx = null;
+      let masterComp = null;
+      let musicGain = null;
+      let sfxGain = null;
+      let delayNode = null;
+      let musicScheduler = null;
+      let musicStep = 0;
+      let customSongLoaded = false;
+      let introTimers = [];
+      let clockInterval = null;
+      let celebrationActive = false;
+      let celebrationFireworkTimer = null;
+      let celebrationConfettiTimer = null;
+      let midnightTriggeredForDate = null;
+      let lastOverlaySec = -1;
+
+      const stars = [];
+      const bokehOrbs = [];
+      const shootingStars = [];
+      const rockets = [];
+      const particles = [];
+
+      const PALETTES = [
+        ['#fff9de', '#f5c542', '#d4af37', '#fbbf24'],
+        ['#ffe4e6', '#fda4af', '#fb7185', '#f43f5e'],
+        ['#fef3c7', '#fcd34d', '#f472b6', '#c084fc'],
+        ['#e0f2fe', '#7dd3fc', '#a78bfa', '#fff7d6'],
+        ['#ffedd5', '#fdba74', '#fde047', '#fda4af']
+      ];
+
+      const NEWYEAR_PALETTES = [
+        ['#ffffff', '#fef08a', '#f43f5e', '#fb7185'],
+        ['#fff1f2', '#f472b6', '#38bdf8', '#fde047'],
+        ['#fef9c3', '#34d399', '#fb923c', '#ffffff'],
+        ['#fae8ff', '#e879f9', '#facc15', '#38bdf8'],
+        ['#ffffff', '#fda4af', '#fde047', '#c084fc']
+      ];
+
+      /* =========================================================
+         CINEMATIC DUAL-BUS AUDIO ENGINE:
+         1. Background Song ("Auld Lang Syne" Dreamy New Year Arrangement)
+         2. Realistic Multi-Stage Firecracker & Firework SFX
+      ========================================================= */
+      function initAudioEngine() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+
+          masterComp = audioCtx.createDynamicsCompressor();
+          masterComp.threshold.value = -16;
+          masterComp.knee.value = 18;
+          masterComp.ratio.value = 6;
+          masterComp.attack.value = 0.005;
+          masterComp.release.value = 0.2;
+          masterComp.connect(audioCtx.destination);
+
+          // Separate Music & Firecracker buses so both are crystal clear together
+          musicGain = audioCtx.createGain();
+          musicGain.gain.value = 0.34;
+          musicGain.connect(masterComp);
+
+          // Shimmering stereo-like echo for the celesta melody
+          delayNode = audioCtx.createDelay(1.0);
+          delayNode.delayTime.value = 0.36;
+          const delayFeedback = audioCtx.createGain();
+          delayFeedback.gain.value = 0.32;
+          const delayFilter = audioCtx.createBiquadFilter();
+          delayFilter.type = 'lowpass';
+          delayFilter.frequency.value = 2400;
+          delayNode.connect(delayFilter);
+          delayFilter.connect(delayFeedback);
+          delayFeedback.connect(delayNode);
+          delayFilter.connect(musicGain);
+
+          sfxGain = audioCtx.createGain();
+          sfxGain.gain.value = 0.52;
+          sfxGain.connect(masterComp);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      // Retro 80s Synth-Pop Instrumental ("As It Was"-inspired vibe in A Major, ~174 BPM)
+      const NOTE = {
+        B2: 123.47, D3: 146.83, E3: 164.81, A2: 110.00,
+        A3: 220.00, B3: 246.94, Cs4: 277.18, D4: 293.66, E4: 329.63, Fs4: 369.99, Gs4: 415.30,
+        A4: 440.00, B4: 493.88, Cs5: 554.37, D5: 587.33, E5: 659.25, Fs5: 739.99, A5: 880.00
+      };
+
+      // 4-bar synth-pop progression (64 eighth-note steps, 16 steps per 2-bar chord): Dmaj7 -> Bm7 -> E -> A
+      const SYNTH_CHORDS = [
+        { bass: NOTE.D3, pad: [NOTE.D4, NOTE.Fs4, NOTE.A4, NOTE.Cs5] },
+        { bass: NOTE.B2, pad: [NOTE.B3, NOTE.D4, NOTE.Fs4, NOTE.A4] },
+        { bass: NOTE.E3, pad: [NOTE.E4, NOTE.Gs4, NOTE.B4, NOTE.E5] },
+        { bass: NOTE.A2, pad: [NOTE.A3, NOTE.Cs4, NOTE.E4, NOTE.A4] }
+      ];
+
+      // Upbeat nostalgic bell-synth lead pattern (eighth-note steps 0..63)
+      const SYNTH_LEAD = {
+        0:  NOTE.Cs5, 2:  NOTE.A4,  4:  NOTE.Cs5, 6:  NOTE.E5,  9:  NOTE.D5,  11: NOTE.Cs5, 13: NOTE.A4,
+        16: NOTE.B4,  18: NOTE.Fs4, 20: NOTE.B4,  22: NOTE.D5,  25: NOTE.Cs5, 27: NOTE.B4,  29: NOTE.A4,
+        32: NOTE.B4,  34: NOTE.Gs4, 36: NOTE.B4,  38: NOTE.E5,  41: NOTE.D5,  43: NOTE.Cs5, 45: NOTE.B4,
+        48: NOTE.Cs5, 50: NOTE.A4,  52: NOTE.E5,  54: NOTE.Fs5, 57: NOTE.E5,  59: NOTE.Cs5, 61: NOTE.A4
+      };
+      const SONG_TOTAL_STEPS = 64;
+
+      function playRetroSynthLead(ac, freq, durSec) {
+        const now = ac.currentTime;
+        // Detuned dual bright retro synth oscillators (80s Juno/DX bell vibe)
+        const osc1 = ac.createOscillator();
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc1.detune.setValueAtTime(-6, now);
+
+        const osc2 = ac.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq, now);
+        osc2.detune.setValueAtTime(6, now);
+
+        const filter = ac.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(3200, now);
+        filter.frequency.exponentialRampToValueAtTime(1100, now + durSec);
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.18, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(g);
+        g.connect(musicGain);
+        g.connect(delayNode);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durSec + 0.04);
+        osc2.stop(now + durSec + 0.04);
+      }
+
+      function playDrivingBass(ac, freq, durSec) {
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const filter = ac.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, now);
+        filter.frequency.exponentialRampToValueAtTime(180, now + durSec);
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.22, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(musicGain);
+        osc.start(now);
+        osc.stop(now + durSec + 0.03);
+      }
+
+      function playWarmPadChord(ac, notes, durationSec) {
+        const now = ac.currentTime;
+        const filter = ac.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(document.body.classList.contains('theme-newyear') ? 1650 : 1200, now);
+
+        const chordGain = ac.createGain();
+        chordGain.gain.setValueAtTime(0.0001, now);
+        chordGain.gain.linearRampToValueAtTime(0.075, now + 0.25);
+        chordGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+        filter.connect(chordGain);
+        chordGain.connect(musicGain);
+
+        notes.forEach((f, idx) => {
+          const osc = ac.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          osc.detune.setValueAtTime(idx % 2 === 0 ? -5 : 5, now);
+          osc.connect(filter);
+          osc.start(now);
+          osc.stop(now + durationSec + 0.05);
+        });
+      }
+
+      function playSoftDrum(ac, type) {
+        const now = ac.currentTime;
+        if (type === 'kick') {
+          const osc = ac.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(135, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.22, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          osc.connect(g);
+          g.connect(musicGain);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        } else if (type === 'snare') {
+          const len = Math.floor(ac.sampleRate * 0.09);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.025));
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const hp = ac.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(1100, now);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.11, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(musicGain);
+          src.start(now);
+        } else {
+          // Crisp 80s hi-hat tick
+          const len = Math.floor(ac.sampleRate * 0.03);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.008));
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const hp = ac.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(6500, now);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.04, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(musicGain);
+          src.start(now);
+        }
+      }
+
+      function startBackgroundMusic() {
+        const customAudio = document.getElementById('customAudio');
+        if (customSongLoaded && customAudio) {
+          stopSynthOnly();
+          customAudio.volume = 0.65;
+          customAudio.play().catch(() => {});
+          return;
+        }
+        const ac = initAudioEngine();
+        if (!ac) return;
+        if (musicScheduler) clearInterval(musicScheduler);
+        const stepMs = 172; // ~174 BPM upbeat retro 80s synth-pop drive
+        musicScheduler = setInterval(() => {
+          if (!musicEnabled || !audioCtx || audioCtx.state !== 'running') return;
+          const chordObj = SYNTH_CHORDS[Math.floor(musicStep / 16) % SYNTH_CHORDS.length];
+
+          // Driving eighth-note retro synth bass
+          playDrivingBass(audioCtx, chordObj.bass, 0.16);
+
+          // Warm Juno pad on every chord change
+          if (musicStep % 16 === 0) {
+            playWarmPadChord(audioCtx, chordObj.pad, 2.75);
+          }
+
+          // Crisp 80s pop drum groove (Kick on 1/3, Snare on 2/4, Hi-hat on offbeats)
+          const beatInBar = musicStep % 8;
+          if (beatInBar === 0 || beatInBar === 4) playSoftDrum(audioCtx, 'kick');
+          if (beatInBar === 2 || beatInBar === 6) playSoftDrum(audioCtx, 'snare');
+          if (beatInBar % 2 === 1) playSoftDrum(audioCtx, 'hat');
+
+          // Bright sparkling synth-pop melody riff
+          if (SYNTH_LEAD[musicStep]) {
+            playRetroSynthLead(audioCtx, SYNTH_LEAD[musicStep], 0.36);
+          }
+
+          // Extra euphoric high shimmer bells once 12:00 AM New Year theme hits
+          if (document.body.classList.contains('theme-newyear') && musicStep % 4 === 0) {
+            const bellNotes = [NOTE.E5, NOTE.Fs5, NOTE.A5, NOTE.E5];
+            playRetroSynthLead(audioCtx, bellNotes[(musicStep / 4) % bellNotes.length], 0.28);
+          }
+
+          musicStep = (musicStep + 1) % SONG_TOTAL_STEPS;
+        }, stepMs);
+      }
+
+      function stopSynthOnly() {
+        if (musicScheduler) {
+          clearInterval(musicScheduler);
+          musicScheduler = null;
+        }
+      }
+
+      function stopBackgroundMusic() {
+        stopSynthOnly();
+        const customAudio = document.getElementById('customAudio');
+        if (customAudio && !customAudio.paused) {
+          customAudio.pause();
+        }
+      }
+
+      function playLaunchWhoosh() {
+        if (!soundEnabled) return;
+        const ac = initAudioEngine();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const dur = 0.42;
+        const len = Math.floor(ac.sampleRate * dur);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(600, now);
+        filter.frequency.exponentialRampToValueAtTime(2400, now + dur);
+        filter.Q.value = 3.2;
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(sfxGain);
+        src.start(now);
+      }
+
+      function playBurstSound(soft) {
+        if (!soundEnabled) return;
+        const ac = initAudioEngine();
+        if (!ac) return;
+        const now = ac.currentTime;
+
+        // 1. Deep Firework Shell Boom
+        const boomOsc = ac.createOscillator();
+        boomOsc.type = 'sine';
+        boomOsc.frequency.setValueAtTime(soft ? 110 : 145, now);
+        boomOsc.frequency.exponentialRampToValueAtTime(30, now + 0.34);
+
+        const boomGain = ac.createGain();
+        boomGain.gain.setValueAtTime(soft ? 0.16 : 0.32, now);
+        boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+        boomOsc.connect(boomGain);
+        boomGain.connect(sfxGain);
+        boomOsc.start(now);
+        boomOsc.stop(now + 0.4);
+
+        // 2. Main Explosion Blast
+        const len = Math.floor(ac.sampleRate * 0.42);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.085));
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(soft ? 520 : 880, now);
+        filter.Q.value = 0.7;
+
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(soft ? 0.12 : 0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(sfxGain);
+        src.start(now);
+
+        // 3. Crisp Sparkling Firecracker Crackles (8 staggered micro-pops)
+        const crackleCount = soft ? 6 : 11;
+        for (let c = 0; c < crackleCount; c++) {
+          const offset = 0.08 + Math.random() * 0.52;
+          const popLen = Math.floor(ac.sampleRate * 0.028);
+          const popBuf = ac.createBuffer(1, popLen, ac.sampleRate);
+          const popCh = popBuf.getChannelData(0);
+          for (let i = 0; i < popLen; i++) {
+            popCh[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.006));
+          }
+          const popSrc = ac.createBufferSource();
+          popSrc.buffer = popBuf;
+
+          const hp = ac.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(1600 + Math.random() * 2200, now + offset);
+
+          const popG = ac.createGain();
+          popG.gain.setValueAtTime(0.05 + Math.random() * 0.09, now + offset);
+          popG.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.028);
+
+          popSrc.connect(hp);
+          hp.connect(popG);
+          popG.connect(sfxGain);
+          popSrc.start(now + offset);
+        }
+      }
+
+      function playChime() {
+        if (!soundEnabled && !musicEnabled) return;
+        const ac = initAudioEngine();
+        if (!ac) return;
+        const now = ac.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          g.gain.setValueAtTime(0.0001, now + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.08, now + i * 0.09 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 1.25);
+          osc.connect(g);
+          g.connect(sfxGain);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 1.3);
+        });
+      }
+
+      function updateAudioUI() {
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
+        const soundIcon = document.getElementById('soundIcon');
+        const soundText = document.getElementById('soundText');
+        const tapHintText = document.getElementById('tapHintText');
+
+        musicIcon.setAttribute('data-lucide', musicEnabled ? 'music' : 'music-2');
+        musicText.textContent = musicEnabled ? 'Music On' : 'Music Off';
+        soundIcon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+        soundText.textContent = soundEnabled ? 'Crackers On' : 'Crackers Off';
+
+        if (musicEnabled || soundEnabled) {
+          tapHintText.textContent = 'Tap anywhere in the sky to launch fireworks ✨';
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function enableBothAudioOnFirstGesture() {
+        if (userHasInteractedAudio) return;
+        userHasInteractedAudio = true;
+        musicEnabled = true;
+        soundEnabled = true;
+        initAudioEngine();
+        startBackgroundMusic();
+        updateAudioUI();
+      }
+
+      /* =========================================================
+         CANVAS SETUP: STARS, GOLDEN BOKEH & PHYSICS FIREWORKS
+      ========================================================= */
+      function initAmbient() {
+        stars.length = 0;
+        const starCount = Math.min(200, Math.floor((W * H) / 6800));
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 1.55 + 0.3,
+            alpha: Math.random() * 0.65 + 0.15,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.006
+          });
+        }
+
+        bokehOrbs.length = 0;
+        for (let i = 0; i < 18; i++) {
+          bokehOrbs.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 2 + Math.random() * 4.5,
+            vy: -(0.18 + Math.random() * 0.35),
+            sway: Math.random() * Math.PI * 2,
+            alpha: 0.15 + Math.random() * 0.32,
+            color: i % 3 === 0 ? '#fda4af' : '#fde68a'
+          });
+        }
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initAmbient();
+      }
+
+      function launchFirework(tx, ty, style) {
+        const targetX = tx !== undefined ? tx : W * (0.12 + Math.random() * 0.76);
+        const targetY = ty !== undefined ? ty : H * (0.12 + Math.random() * 0.42);
+        const startX = targetX + (Math.random() - 0.5) * 120;
+        const startY = H + 12;
+        const activePalettes = document.body.classList.contains('theme-newyear') ? NEWYEAR_PALETTES : PALETTES;
+        const palette = activePalettes[Math.floor(Math.random() * activePalettes.length)];
+        const styles = ['willow', 'chrysanthemum', 'heart', 'ring', 'double'];
+        const chosenStyle = style || styles[Math.floor(Math.random() * styles.length)];
+
+        playLaunchWhoosh();
+        rockets.push({
+          x: startX,
+          y: startY,
+          tx: targetX,
+          ty: targetY,
+          vx: (targetX - startX) / 30,
+          vy: (targetY - startY) / 30,
+          trail: [],
+          palette: palette,
+          style: chosenStyle
+        });
+      }
+
+      function burstFirework(x, y, palette, style) {
+        playBurstSound(style === 'willow');
+
+        if (style === 'heart') {
+          const count = 64;
+          for (let i = 0; i < count; i++) {
+            const t = (Math.PI * 2 * i) / count;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const s = 0.21 + Math.random() * 0.04;
+            particles.push({
+              x, y,
+              vx: hx * s,
+              vy: hy * s,
+              color: palette[i % palette.length],
+              alpha: 1,
+              decay: 0.011 + Math.random() * 0.006,
+              gravity: 0.032,
+              drag: 0.962,
+              size: 2.3,
+              twinkle: true
+            });
+          }
+          return;
+        }
+
+        if (style === 'ring') {
+          const count = 58;
+          for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 * i) / count;
+            const s = 4.3 + (i % 2 === 0 ? 0.7 : -0.5);
+            particles.push({
+              x, y,
+              vx: Math.cos(a) * s,
+              vy: Math.sin(a) * s,
+              color: palette[i % palette.length],
+              alpha: 1,
+              decay: 0.013 + Math.random() * 0.006,
+              gravity: 0.036,
+              drag: 0.966,
+              size: 2.2,
+              twinkle: true
+            });
+          }
+          return;
+        }
+
+        if (style === 'double') {
+          for (let ring = 0; ring < 2; ring++) {
+            const count = ring === 0 ? 48 : 32;
+            const baseSpeed = ring === 0 ? 5.2 : 2.5;
+            for (let i = 0; i < count; i++) {
+              const a = (Math.PI * 2 * i) / count + Math.random() * 0.08;
+              const s = baseSpeed + Math.random() * 1.1;
+              particles.push({
+                x, y,
+                vx: Math.cos(a) * s,
+                vy: Math.sin(a) * s,
+                color: ring === 0 ? palette[0] : palette[2],
+                alpha: 1,
+                decay: 0.012 + Math.random() * 0.008,
+                gravity: 0.048,
+                drag: 0.962,
+                size: ring === 0 ? 2.2 : 1.9,
+                twinkle: true
+              });
+            }
+          }
+          return;
+        }
+
+        const isWillow = style === 'willow';
+        const count = isWillow ? 88 : 72;
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const s = isWillow ? (1.1 + Math.random() * 4.5) : (1.5 + Math.random() * 5.8);
+          particles.push({
+            x, y,
+            vx: Math.cos(a) * s,
+            vy: Math.sin(a) * s,
+            color: isWillow ? (i % 3 === 0 ? '#fff9de' : '#f5c542') : palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: isWillow ? (0.008 + Math.random() * 0.005) : (0.012 + Math.random() * 0.009),
+            gravity: isWillow ? 0.072 : 0.052,
+            drag: isWillow ? 0.956 : 0.966,
+            size: isWillow ? 2.0 : (1.7 + Math.random() * 1.4),
+            twinkle: Math.random() > 0.3
+          });
+        }
+      }
+
+      let tick = 0;
+
+      function animate() {
+        tick++;
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Twinkling Stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(255, 250, 232, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Gentle Rising Golden Bokeh Orbs
+        for (let i = 0; i < bokehOrbs.length; i++) {
+          const b = bokehOrbs[i];
+          b.y += b.vy;
+          b.sway += 0.012;
+          b.x += Math.sin(b.sway) * 0.25;
+          if (b.y < -20) {
+            b.y = H + 20;
+            b.x = Math.random() * W;
+          }
+          const grad = ctx.createRadialGradient(b.x, b.y, 0.2, b.x, b.y, b.r * 3.2);
+          grad.addColorStop(0, b.color);
+          grad.addColorStop(1, 'transparent');
+          ctx.globalAlpha = b.alpha;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 3. Occasional Shooting Stars
+        if (Math.random() < 0.0055 && shootingStars.length < 2) {
+          shootingStars.push({
+            x: Math.random() * W * 0.7 + W * 0.15,
+            y: Math.random() * H * 0.35,
+            vx: 10 + Math.random() * 5,
+            vy: 4 + Math.random() * 2.5,
+            alpha: 1
+          });
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const ss = shootingStars[i];
+          ss.x += ss.vx;
+          ss.y += ss.vy;
+          ss.alpha -= 0.02;
+          if (ss.alpha <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const g = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 6, ss.y - ss.vy * 6);
+          g.addColorStop(0, `rgba(255, 249, 222, ${ss.alpha})`);
+          g.addColorStop(1, 'rgba(255, 249, 222, 0)');
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(ss.x, ss.y);
+          ctx.lineTo(ss.x - ss.vx * 6, ss.y - ss.vy * 6);
+          ctx.stroke();
+        }
+
+        // 4. Ongoing Ambient Fireworks (framed softly around the sky)
+        if (tick > 90 && tick % 58 === 0) {
+          const sideBias = Math.random() < 0.5
+            ? W * (0.1 + Math.random() * 0.25)
+            : W * (0.65 + Math.random() * 0.25);
+          const xPos = Math.random() < 0.72 ? sideBias : W * (0.25 + Math.random() * 0.5);
+          launchFirework(xPos, H * (0.12 + Math.random() * 0.34));
+        }
+
+        // 5. Rising Rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 9) r.trail.shift();
+
+          r.x += r.vx;
+          r.y += r.vy;
+
+          for (let j = 0; j < r.trail.length; j++) {
+            const pt = r.trail[j];
+            const ratio = j / r.trail.length;
+            ctx.fillStyle = `rgba(255, 236, 170, ${(ratio * 0.7).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 1.8 * ratio, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (Math.hypot(r.tx - r.x, r.ty - r.y) < 15 || r.y <= r.ty) {
+            burstFirework(r.x, r.y, r.palette, r.style);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // 6. Burst Particles with Shimmer & Soft Glow
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy *= p.drag;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0.02) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          const twinkle = p.twinkle ? (0.6 + Math.random() * 0.4) : 1;
+          ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      /* =========================================================
+         CHOREOGRAPHED SLOW ENTRANCE SEQUENCE
+      ========================================================= */
+      function clearIntroTimers() {
+        introTimers.forEach((id) => clearTimeout(id));
+        introTimers = [];
+      }
+
+      function playEntranceSequence() {
+        clearIntroTimers();
+        document.body.classList.remove('scene-ready');
+
+        const stageFlourish = document.getElementById('stageFlourish');
+        const stageTitle = document.getElementById('stageTitle');
+        const stageLine = document.getElementById('stageLine');
+        const stageMessage = document.getElementById('stageMessage');
+        const stageTimer = document.getElementById('stageTimer');
+        const controlsBar = document.getElementById('controlsBar');
+        const tapHint = document.getElementById('tapHint');
+        const topLeftNote = document.getElementById('topLeftNote');
+
+        [stageFlourish, stageTitle, stageLine, stageMessage, stageTimer, controlsBar, tapHint, topLeftNote].forEach((el) => {
+          el.classList.remove('is-visible');
+        });
+
+        // Step 1: Sky fades in & opening twin golden fireworks launch
+        introTimers.push(setTimeout(() => {
+          document.body.classList.add('scene-ready');
+          launchFirework(W * 0.22, H * 0.24, 'willow');
+        }, 180));
+
+        introTimers.push(setTimeout(() => {
+          launchFirework(W * 0.78, H * 0.22, 'willow');
+        }, 720));
+
+        // Step 2: Top flourish & "Happy New Year 2027" slowly appear in center
+        introTimers.push(setTimeout(() => {
+          stageFlourish.classList.add('is-visible');
+          launchFirework(W * 0.5, H * 0.16, 'double');
+        }, 1250));
+
+        introTimers.push(setTimeout(() => {
+          stageTitle.classList.add('is-visible');
+          playChime();
+        }, 1750));
+
+        // Step 3: Celebratory framing fireworks
+        introTimers.push(setTimeout(() => {
+          launchFirework(W * 0.18, H * 0.34, 'heart');
+          launchFirework(W * 0.82, H * 0.32, 'ring');
+        }, 2550));
+
+        // Step 4: Golden divider expands, then sweet New Year message glides in below
+        introTimers.push(setTimeout(() => {
+          stageLine.classList.add('is-visible');
+        }, 3150));
+
+        introTimers.push(setTimeout(() => {
+          stageMessage.classList.add('is-visible');
+          launchFirework(W * 0.32, H * 0.2, 'willow');
+        }, 3850));
+
+        // Step 5: Live timing strip, subtle controls & tap hint softly appear
+        introTimers.push(setTimeout(() => {
+          stageTimer.classList.add('is-visible');
+        }, 3950));
+
+        introTimers.push(setTimeout(() => {
+          if (!document.body.classList.contains('year-2027')) {
+            topLeftNote.classList.add('is-visible');
+          }
+        }, 1250));
+
+        introTimers.push(setTimeout(() => {
+          controlsBar.classList.add('is-visible');
+          tapHint.classList.add('is-visible');
+        }, 5100));
+      }
+
+      /* =========================================================
+         GRAND FINALE BURST
+      ========================================================= */
+      function triggerFinale() {
+        playChime();
+        const styles = ['willow', 'heart', 'double', 'ring', 'chrysanthemum'];
+        for (let i = 0; i < 11; i++) {
+          setTimeout(() => {
+            launchFirework(
+              W * (0.12 + Math.random() * 0.76),
+              H * (0.12 + Math.random() * 0.38),
+              styles[i % styles.length]
+            );
+          }, i * 240);
+        }
+        if (typeof confetti === 'function') {
+          const colors = ['#f5c542', '#fff9de', '#fda4af', '#c084fc', '#7dd3fc'];
+          confetti({ particleCount: 70, spread: 80, origin: { y: 0.65 }, colors });
+          setTimeout(() => {
+            confetti({ particleCount: 45, angle: 60, spread: 58, origin: { x: 0, y: 0.72 }, colors });
+            confetti({ particleCount: 45, angle: 120, spread: 58, origin: { x: 1, y: 0.72 }, colors });
+          }, 380);
+        }
+      }
+
+      /* =========================================================
+         INIT & EVENTS
+      ========================================================= */
+      function init() {
+        resize();
+        if (window.lucide) lucide.createIcons();
+        if (rafId) cancelAnimationFrame(rafId);
+        animate();
+        playEntranceSequence();
+
+        // Click anywhere in sky to launch a firework (also starts both Music & Firecrackers on first tap!)
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          enableBothAudioOnFirstGesture();
+          launchFirework(e.clientX, e.clientY);
+        });
+
+        // Grand Finale button
+        document.getElementById('finaleBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          enableBothAudioOnFirstGesture();
+          triggerFinale();
+        });
+
+        // Replay Entrance button
+        document.getElementById('replayBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          enableBothAudioOnFirstGesture();
+          playEntranceSequence();
+        });
+
+        // Background Music toggle
+        document.getElementById('musicBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          userHasInteractedAudio = true;
+          musicEnabled = !musicEnabled;
+          if (musicEnabled) {
+            initAudioEngine();
+            startBackgroundMusic();
+          } else {
+            stopBackgroundMusic();
+          }
+          updateAudioUI();
+        });
+
+        // Load custom song automatically if BACKGROUND_MUSIC_URL is set above
+        if (BACKGROUND_MUSIC_URL && BACKGROUND_MUSIC_URL.trim() !== '') {
+          const customAudio = document.getElementById('customAudio');
+          customAudio.src = BACKGROUND_MUSIC_URL.trim();
+          customSongLoaded = true;
+        }
+
+        // Firecracker & Firework SFX toggle
+        document.getElementById('soundBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          userHasInteractedAudio = true;
+          soundEnabled = !soundEnabled;
+          if (soundEnabled) {
+            initAudioEngine();
+            playBurstSound(false);
+          }
+          updateAudioUI();
+        });
+
+        // Set initial 2026 vs 2027 state based on real local date
+        const initialNow = new Date();
+        if (initialNow.getFullYear() >= 2027) {
+          startMidnightCelebration();
+        } else {
+          setYearState(false, false);
+        }
+
+        // Start Live Clock & Midnight Watcher
+        updateLiveTiming();
+        if (clockInterval) clearInterval(clockInterval);
+        clockInterval = setInterval(updateLiveTiming, 250);
+
+        window.addEventListener('resize', resize);
+      }
+
+      /* =========================================================
+         LIVE TIMING & 1-MINUTE SPECIAL MIDNIGHT CELEBRATION
+      ========================================================= */
+      function spawnShockwaveRing() {
+        const ring = document.createElement('div');
+        ring.className = 'midnight-ring';
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 2200);
+      }
+
+      function showFinalCountdownDigit(num) {
+        const overlay = document.getElementById('finalCountdownOverlay');
+        const digit = document.getElementById('finalCountdownDigit');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        digit.textContent = String(num);
+        digit.classList.remove('countdown-pop');
+        void digit.offsetWidth;
+        digit.classList.add('countdown-pop');
+        launchFirework(W * (0.2 + Math.random() * 0.6), H * (0.18 + Math.random() * 0.25), 'ring');
+        playBurstSound(true);
+      }
+
+      function hideFinalCountdown() {
+        const overlay = document.getElementById('finalCountdownOverlay');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+
+      function setYearState(is2027, animateTransition) {
+        const yearEl = document.getElementById('yearDisplay');
+        const msgWrap = document.getElementById('messageSwapWrap');
+        const line1 = document.getElementById('msgLine1');
+        const line2 = document.getElementById('msgLine2');
+        const signoff = document.getElementById('msgSignoff');
+
+        const targetYear = is2027 ? '2027' : '2026';
+        const l1 = is2027
+          ? 'May this new year wrap your days in quiet warmth, gentle laughter, and moments that make your heart feel effortlessly full.'
+          : 'Holding onto every beautiful memory of 2026 as the final hours glow softly toward midnight.';
+        const l2 = is2027
+          ? 'Wishing you brighter mornings, dreams that bloom into reality, and endless love in every chapter of 2027.'
+          : 'Stay right here—a brand new beginning awaits the moment the clock strikes twelve.';
+        const so = is2027
+          ? 'Cheers to a magical year ahead ✨'
+          : 'Counting down to midnight ✨';
+
+        if (!animateTransition) {
+          document.body.classList.toggle('year-2027', is2027);
+          yearEl.textContent = targetYear;
+          line1.textContent = l1;
+          line2.textContent = l2;
+          signoff.textContent = so;
+          return;
+        }
+
+        // Smooth morph transition: 2026 -> 2027 and "Happy New Year" glides in
+        yearEl.classList.remove('year-morph-in', 'year-morph-out');
+        void yearEl.offsetWidth;
+        yearEl.classList.add('year-morph-out');
+        msgWrap.classList.add('swapping');
+
+        setTimeout(() => {
+          yearEl.textContent = targetYear;
+          yearEl.classList.remove('year-morph-out');
+          void yearEl.offsetWidth;
+          yearEl.classList.add('year-morph-in');
+
+          // Reveal or hide "Happy New Year" smoothly in sync with year change
+          document.body.classList.toggle('year-2027', is2027);
+
+          line1.textContent = l1;
+          line2.textContent = l2;
+          signoff.textContent = so;
+          msgWrap.classList.remove('swapping');
+        }, 520);
+      }
+
+      function applyNewYearTheme(enable, animateTransition) {
+        document.body.classList.toggle('theme-newyear', enable);
+        setYearState(enable, animateTransition !== false);
+        const badge = document.getElementById('flourishBadge');
+        if (enable) {
+          badge.className = 'inline-flex items-center gap-2 px-4 py-1 rounded-full bg-rose-500/25 border border-rose-200/50 text-xs sm:text-sm font-display tracking-[0.22em] text-amber-100 shadow-[0_0_24px_rgba(244,63,94,0.45)] transition-all duration-700';
+          badge.innerHTML = '<span>✨</span><span>WELCOME TO 2027</span><span>✨</span>';
+        } else {
+          badge.className = 'inline-flex items-center gap-2 transition-all duration-700';
+          badge.innerHTML = '<i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>';
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      function triggerThemeFlash() {
+        const flash = document.createElement('div');
+        flash.className = 'theme-flash-overlay';
+        document.body.appendChild(flash);
+        setTimeout(() => flash.remove(), 1600);
+      }
+
+      function startMidnightCelebration() {
+        stopMidnightCelebration(true);
+        celebrationActive = true;
+
+        // Full Theme Transformation + Radiant Flash
+        triggerThemeFlash();
+        applyNewYearTheme(true);
+        document.body.classList.add('midnight-celebrating');
+
+        // Opening Midnight Shockwaves + Fanfare + Massive Salvo
+        spawnShockwaveRing();
+        setTimeout(spawnShockwaveRing, 450);
+        setTimeout(spawnShockwaveRing, 900);
+        playChime();
+        setTimeout(playChime, 550);
+        triggerFinale();
+
+        // Infinite continuous high-energy choreographed fireworks after 12:00 AM
+        const styles = ['willow', 'heart', 'double', 'ring', 'chrysanthemum'];
+        let step = 0;
+        celebrationFireworkTimer = setInterval(() => {
+          step++;
+          const s = styles[step % styles.length];
+          launchFirework(W * (0.1 + Math.random() * 0.8), H * (0.1 + Math.random() * 0.38), s);
+          if (step % 3 === 0) {
+            launchFirework(W * (0.15 + Math.random() * 0.7), H * (0.12 + Math.random() * 0.32), 'willow');
+          }
+          if (step % 8 === 0) {
+            spawnShockwaveRing();
+          }
+        }, 720);
+
+        // Infinite periodic confetti showers after 12:00 AM
+        celebrationConfettiTimer = setInterval(() => {
+          if (typeof confetti === 'function') {
+            const colors = ['#f5c542', '#fff9de', '#fda4af', '#c084fc', '#7dd3fc'];
+            confetti({ particleCount: 38, angle: 60, spread: 62, origin: { x: 0, y: 0.72 }, colors });
+            confetti({ particleCount: 38, angle: 120, spread: 62, origin: { x: 1, y: 0.72 }, colors });
+          }
+        }, 6500);
+      }
+
+      function stopMidnightCelebration(keepTheme) {
+        celebrationActive = false;
+        if (celebrationFireworkTimer) clearInterval(celebrationFireworkTimer);
+        if (celebrationConfettiTimer) clearInterval(celebrationConfettiTimer);
+        celebrationFireworkTimer = null;
+        celebrationConfettiTimer = null;
+        document.body.classList.remove('midnight-celebrating');
+        if (!keepTheme) {
+          applyNewYearTheme(false);
+        }
+      }
+
+      function updateLiveTiming() {
+        const now = new Date();
+
+        // 1. Live Local Clock (12-hour format with AM/PM)
+        const h24 = now.getHours();
+        const ampm = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        document.getElementById('liveClockDisplay').textContent = `${String(h12).padStart(2, '0')}:${mm}:${ss} ${ampm}`;
+
+        // 2. Countdown to upcoming 12:00:00 AM (next midnight)
+        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+        const diffMs = nextMidnight.getTime() - now.getTime();
+        const totalSec = Math.max(0, Math.ceil(diffMs / 1000));
+        const cdH = Math.floor(totalSec / 3600);
+        const cdM = Math.floor((totalSec % 3600) / 60);
+        const cdS = totalSec % 60;
+
+        const cdDisplay = document.getElementById('countdownDisplay');
+        const cdLabel = document.getElementById('countdownLabel');
+
+        if (celebrationActive || document.body.classList.contains('year-2027')) {
+          cdLabel.textContent = 'New Year Status';
+          cdDisplay.textContent = 'Happy New Year 2027 ✨';
+        } else {
+          cdLabel.textContent = 'Time Until 12:00 AM';
+          cdDisplay.textContent = `${String(cdH).padStart(2, '0')}h : ${String(cdM).padStart(2, '0')}m : ${String(cdS).padStart(2, '0')}s`;
+        }
+
+        // 3. Real-Time Final 10-Second Countdown before actual 12:00 AM
+        if (!celebrationActive) {
+          if (totalSec <= 10 && totalSec >= 1) {
+            if (lastOverlaySec !== totalSec) {
+              lastOverlaySec = totalSec;
+              showFinalCountdownDigit(totalSec);
+            }
+          } else if (lastOverlaySec !== -1) {
+            lastOverlaySec = -1;
+            hideFinalCountdown();
+          }
+        }
+
+        // 4. Actual 12:00:00 AM Trigger -> 1-Minute Special New Year Celebration!
+        const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        if (now.getHours() === 0 && now.getMinutes() === 0 && now.getSeconds() <= 2 && midnightTriggeredForDate !== dateKey) {
+          midnightTriggeredForDate = dateKey;
+          hideFinalCountdown();
+          startMidnightCelebration();
+        }
+      }
+
+      window.addEventListener('load', init);
+    })();
+  </script>
+</body>
+</html>
